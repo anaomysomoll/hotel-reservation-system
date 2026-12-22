@@ -43,7 +43,7 @@ The database consists of eight relational tables:
 
 ## Entity-Relationship Diagram
 
-[View ER Diagram](hotel_reservation_system.drawio.pdf)
+[View ER Diagram](er-diagram.pdf)
 
 The database uses primary keys, foreign keys, and a composite primary key to establish relationships and maintain referential integrity.
 
