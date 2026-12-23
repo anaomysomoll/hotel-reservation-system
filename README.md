@@ -21,6 +21,20 @@ staff-facing web application.
 - Staff directory
 - Revenue and business analytics
 
+## Application Preview
+
+### Overview Dashboard
+![Dashboard](screenshots/dashboard.jpg)
+
+### Booking Calendar
+![Calendar](screenshots/calendar.jpg)
+
+### Reservation Management
+![Reservations](screenshots/reservations.jpg)
+
+### Room Management
+![Rooms](screenshots/rooms.jpg)
+
 ## Technologies
 
 - Python
