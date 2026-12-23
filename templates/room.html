@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>Hotel PMS</h2>
+
+        <nav>
+            <a href="/">Overview</a>
+            <a href="/rooms">Rooms</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <h1>Room Management</h1>
+            <p>View and filter hotel rooms</p>
+        </header>
+
+        <section class="panel">
+
+            <form method="GET" class="filters">
+
+                <input type="text"
+                       name="search"
+                       placeholder="Search room number"
+                       value="{{ search }}">
+
+                <select name="status">
+                    <option value="">All Statuses</option>
+
+                    {% for option in ["Available", "Occupied", "Maintenance"] %}
+                    <option value="{{ option }}"
+                        {% if status == option %}selected{% endif %}>
+                        {{ option }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit">Search</button>
+
+                <a href="/rooms">Reset</a>
+
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Room</th>
+                            <th>Type</th>
+                            <th>Floor</th>
+                            <th>Price / Night</th>
+                            <th>Capacity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for room in rooms %}
+                        <tr>
+                            <td>{{ room.RoomNumber }}</td>
+                            <td>{{ room.TypeName }}</td>
+                            <td>{{ room.Floor }}</td>
+                            <td>${{ room.PricePerNight }}</td>
+                            <td>{{ room.Capacity }}</td>
+                            <td>
+                                <span class="status {{ room.RoomStatus | lower }}">
+                                    {{ room.RoomStatus }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6">No rooms found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Services{% endblock %}
+{% block content %}
+<div class="heading"><div><h1>Service catalog</h1><p>Add services to a guest's reservation from its detail page.</p></div><a class="button secondary" href="{{ url_for('reservations') }}">View reservations</a></div>
+<div class="service-grid">{% for s in items %}<article class="panel"><h2>{{ s.ServiceName }}</h2><p class="muted">{{ s.Description or '—' }}</p><strong class="large-number">{{ s.ServicePrice|money }}</strong></article>{% else %}<p>No services available.</p>{% endfor %}</div>
+{% endblock %}

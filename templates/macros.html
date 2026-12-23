@@ -1,0 +1,2 @@
+{% macro pill(status) %}<span class="pill {{ status|lower|replace(' ','-') }}">{{ status }}</span>{% endmacro %}
+{% macro token(csrf_token) %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endmacro %}
