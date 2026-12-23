@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Calendar{% endblock %}
+{% block content %}
+<div class="heading"><div><h1>Booking calendar</h1><p>Room availability across a 14-day window</p></div><a class="button" href="{{ url_for('new_reservation') }}">+ New reservation</a></div>
+<section class="panel"><div class="section-heading"><h2>{{ start.strftime('%b %d, %Y') }} – {{ (days[-1]).strftime('%b %d, %Y') }}</h2><div class="actions"><a class="button secondary" href="{{ url_for('calendar',start=prev) }}">← Previous</a><a class="button secondary" href="{{ url_for('calendar') }}">Today</a><a class="button secondary" href="{{ url_for('calendar',start=next_start) }}">Next →</a></div></div>
+<form class="filters" method="get"><label>Jump to date<input type="date" name="start" value="{{ start }}"></label><button class="secondary">Go</button></form>
+<div class="legend"><span><i class="green"></i> Available</span><span><i class="blue"></i> Confirmed / checked in</span><span><i class="amber"></i> Pending</span><span><i class="gray"></i> Maintenance</span></div>
+<div class="table-wrap"><table class="calendar"><thead><tr><th>Room</th>{% for d in days %}<th>{{ d.strftime('%a') }}<br>{{ d.strftime('%m/%d') }}</th>{% endfor %}</tr></thead><tbody>
+{% for r in rooms %}<tr><th>{{ r.RoomNumber }}</th>{% for d in days %}{% set bookings=cells.get((r.RoomID,d),[]) %}<td>
+{% if bookings %}{% for b in bookings %}<a class="cell {{ 'pending' if b.ReservationStatus=='Pending' else 'booked' }}" href="{{ url_for('reservation_detail',rid=b.ReservationID) }}" title="{{ b.GuestName }} · {{ b.ReservationStatus }}">#{{ b.ReservationID }}</a>{% endfor %}
+{% elif r.RoomStatus=='Maintenance' %}<span class="cell closed">—</span>
+{% elif d.isoformat()<today %}<span class="cell past">·</span>
+{% else %}<a class="cell free" href="{{ url_for('new_reservation',room=r.RoomID,checkin=d,checkout=d+ (days[1]-days[0])) }}" aria-label="Book room {{ r.RoomNumber }} on {{ d }}">+</a>{% endif %}</td>{% endfor %}</tr>{% else %}<tr><td colspan="15">No rooms.</td></tr>{% endfor %}
+</tbody></table></div><p class="muted">Check-out day is excluded from a stay. Date availability is separate from the stored room status; click a booking for its details.</p>
+</section>
+{% endblock %}

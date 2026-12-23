@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "macros.html" import pill,token %}
+{% block title %}Payments{% endblock %}
+{% block content %}
+<div class="heading"><div><h1>Payments</h1><p>Track recorded payments and mark pending records paid.</p></div></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Payment</th><th>Reservation</th><th>Guest</th><th>Date</th><th>Method</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody>{% for p in items %}<tr><td>#{{ p.PaymentID }}</td><td><a href="{{ url_for('reservation_detail',rid=p.ReservationID) }}">#{{ p.ReservationID }}</a></td><td>{{ p.GuestName }}</td><td>{{ p.PaymentDate }}</td><td>{{ p.PaymentMethod }}</td><td>{{ p.Amount|money }}</td><td>{{ pill(p.PaymentStatus) }}</td><td>{% if p.PaymentStatus=='Pending' %}<form method="post" action="{{ url_for('mark_paid',pid=p.PaymentID) }}">{{ token(csrf_token) }}<button class="small secondary">Mark paid</button></form>{% else %}—{% endif %}</td></tr>{% else %}<tr><td colspan="8" class="empty">No payment records.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "macros.html" import token %}
+{% block title %}New reservation{% endblock %}
+{% block content %}
+<div class="heading"><div><a class="text-link" href="{{ url_for('reservations') }}">← Reservations</a><h1>New reservation</h1><p>Check available rooms before creating a booking.</p></div></div>
+<section class="panel">
+<h2>1. Search availability</h2>
+<form class="filters" method="get"><label>Check-in<input type="date" name="checkin" min="{{ today }}" value="{{ start }}" required></label><label>Check-out<input type="date" name="checkout" value="{{ end }}" required></label><button>Find rooms</button></form>
+</section>
+<section class="panel"><h2>2. Booking details</h2>
+{% if rooms and guests and staff %}
+<form class="form-grid" method="post" action="{{ url_for('new_reservation',checkin=start,checkout=end) }}">{{ token(csrf_token) }}
+<input type="hidden" name="checkin" value="{{ start }}"><input type="hidden" name="checkout" value="{{ end }}">
+<label>Room<select required name="room"><option value="">Choose room</option>{% for r in rooms %}<option value="{{ r.RoomID }}" {{ 'selected' if selected==r.RoomID|string }}>{{ r.RoomNumber }} · {{ r.TypeName }} · {{ r.PricePerNight|money }}/night</option>{% endfor %}</select></label>
+<label>Guest<select required name="guest"><option value="">Choose guest</option>{% for g in guests %}<option value="{{ g.GuestID }}">{{ g.FirstName }} {{ g.LastName }}</option>{% endfor %}</select></label>
+<label>Staff member<select required name="staff"><option value="">Choose staff</option>{% for s in staff %}<option value="{{ s.StaffID }}">{{ s.FirstName }} {{ s.LastName }} · {{ s.Position }}</option>{% endfor %}</select></label>
+<p class="muted">Stay: {{ start }} to {{ end }} · {{ (end-start).days }} nights</p><button>Create confirmed booking</button></form>
+{% else %}<p>No available rooms, guests or staff for this selection. Change dates or add a guest.</p>{% endif %}
+<a class="text-link" href="{{ url_for('guests') }}">Register a new guest →</a></section>
+{% endblock %}

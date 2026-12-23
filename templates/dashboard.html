@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% from "macros.html" import pill %}
+{% block content %}
+<div class="heading"><div><h1>Overview</h1><p>Room status and payment activity</p></div><a class="button" href="{{ url_for('new_reservation') }}">+ New reservation</a></div>
+<div class="metrics">
+  <article><span>Total rooms</span><strong>{{ stats.total_rooms }}</strong><small>All room types</small></article>
+  <article><span>Available rooms</span><strong>{{ stats.available_rooms }}</strong><small>Stored room status</small></article>
+  <article><span>Occupied rooms</span><strong>{{ stats.occupied_rooms }}</strong><small>Stored room status</small></article>
+  <article><span>Received payments</span><strong>{{ payments.received|money }}</strong><small>All paid records</small></article>
+</div>
+<div class="two-col">
+  <section class="panel"><h2>Room distribution</h2><div class="room-bar">
+  {% for label,number,style in [('Available',stats.available_rooms,'green'),('Occupied',stats.occupied_rooms,'blue'),('Maintenance',stats.maintenance_rooms,'amber')] %}
+    <span class="{{ style }}" style="flex:{{ number }}" title="{{ label }}: {{ number }}"></span>
+  {% endfor %}
+  </div><div class="legend"><span><i class="green"></i> Available {{ stats.available_rooms }}</span><span><i class="blue"></i> Occupied {{ stats.occupied_rooms }}</span><span><i class="amber"></i> Maintenance {{ stats.maintenance_rooms }}</span></div>
+  <a href="{{ url_for('rooms') }}" class="text-link">View rooms →</a></section>
+  <section class="panel"><h2>Pending payments</h2><div class="large-number">{{ payments.pending|money }}</div><p class="muted">Recorded payments awaiting confirmation.</p><a href="{{ url_for('payments') }}" class="text-link">Review payments →</a></section>
+</div>
+<section class="panel"><div class="section-heading"><h2>Upcoming arrivals</h2><a class="text-link" href="{{ url_for('calendar') }}">View calendar →</a></div>
+<div class="table-wrap"><table><thead><tr><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr></thead><tbody>
+{% for r in arrivals %}<tr><td><a href="{{ url_for('reservation_detail',rid=r.ReservationID) }}">{{ r.FirstName }} {{ r.LastName }}</a></td><td>{{ r.RoomNumber }}</td><td>{{ r.CheckInDate }}</td><td>{{ r.CheckOutDate }}</td><td>{{ pill(r.ReservationStatus) }}</td></tr>
+{% else %}<tr><td colspan="5" class="empty">No upcoming arrivals.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

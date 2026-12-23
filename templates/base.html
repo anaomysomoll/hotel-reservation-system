@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Overview{% endblock %} · Hotel PMS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">H</span><span>Hotel PMS<small>Staff workspace</small></span></a>
+    <nav aria-label="Main navigation">
+      {% for endpoint,label,group in [('dashboard','Overview','Operations'),('rooms','Rooms','Operations'),('reservations','Reservations','Operations'),('calendar','Calendar','Operations'),('guests','Guests','Operations'),('payments','Payments','Management'),('services','Services','Management'),('staff','Staff','Management'),('reports','Reports','Management')] %}
+        {% if loop.first or endpoint=='payments' %}<p class="nav-caption">{{ group }}</p>{% endif %}
+        <a class="{{ 'selected' if request.endpoint==endpoint or (endpoint=='reservations' and request.endpoint in ['new_reservation','reservation_detail']) }}" href="{{ url_for(endpoint) }}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-footer">Local portfolio edition</div>
+  </aside>
+  <main>
+    <header class="topbar"><span>Hotel operations</span><span>{{ today }}</span></header>
+    <div class="content">
+      {% with messages=get_flashed_messages(with_categories=true) %}
+        {% for category,message in messages %}<div class="flash {{ category }}" role="status">{{ message }}</div>{% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</body>
+</html>

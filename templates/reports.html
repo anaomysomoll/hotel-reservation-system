@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "macros.html" import pill %}{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="heading"><div><h1>Reports</h1><p>Aggregated business insights from the relational database</p></div></div>
+<div class="two-col"><section class="panel"><h2>Received payments by month</h2>{% for m in months %}<div class="bar-row"><span>{{ m.month }}</span><div class="track"><div style="width:{{ (m.total/max_month*100)|float }}%"></div></div><strong>{{ m.total|money }}</strong></div>{% else %}<p>No paid records.</p>{% endfor %}</section>
+<section class="panel"><h2>Reservation breakdown</h2><dl>{% for s in breakdown %}<dt>{{ pill(s.label) }}</dt><dd>{{ s.total }}</dd>{% else %}<dt>No reservations</dt><dd>0</dd>{% endfor %}</dl></section></div>
+<section class="panel"><h2>Service charges by type</h2><p class="muted">Non-cancelled bookings at current catalog prices; not necessarily amounts received.</p><div class="table-wrap"><table><thead><tr><th>Service</th><th>Units booked</th><th>Estimated charges</th></tr></thead><tbody>{% for s in service_totals %}<tr><td>{{ s.ServiceName }}</td><td>{{ s.quantity }}</td><td>{{ s.total|money }}</td></tr>{% else %}<tr><td colspan="3" class="empty">No service records.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}
