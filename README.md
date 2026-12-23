@@ -30,6 +30,8 @@ staff-facing web application.
 - HTML and CSS
 - Jinja2
 - Git and GitHub
+- Docker
+- Docker Compose
 
 ## Database Architecture
 
@@ -60,7 +62,40 @@ The application uses eight relational tables:
 - Environment-based credential management
 - CSRF protection for forms
 
-## Installation
+## Quick Start with Docker
+
+The easiest way to run the application is with Docker Desktop.
+
+### Requirements
+
+- Docker Desktop
+- Git
+
+### Run the application
+
+```bash
+git clone https://github.com/anaomysomoll/hotel-reservation-system.git
+cd hotel-reservation-system
+docker compose up --build -d
+```
+
+Open http://localhost:8080 in your browser.
+
+Docker automatically sets up the Flask application, MySQL database,
+and fictional sample data. No separate Python or MySQL installation
+is required.
+
+### Stop the application
+
+```bash
+docker compose down
+```
+
+Database records are preserved between restarts.
+
+For additional instructions, see [Docker Setup](DOCKER.md).
+
+## Manual Installation
 
 Clone the repository:
 
