@@ -24,16 +24,16 @@ staff-facing web application.
 ## Application Preview
 
 ### Overview Dashboard
-![Dashboard](screenshots/dashboard.jpg)
+![Dashboard](screenshots/Screenshot%202026-12-22%20at%209.23.21%E2%80%AFPM.jpg)
 
 ### Booking Calendar
-![Calendar](screenshots/calendar.jpg)
+![Calendar](screenshots/Screenshot%202026-12-22%20at%209.23.45%E2%80%AFPM.jpg)
 
 ### Reservation Management
-![Reservations](screenshots/reservations.jpg)
+![Reservations](screenshots/Screenshot%202026-12-22%20at%209.23.37%E2%80%AFPM.jpg)
 
-### Room Management
-![Rooms](screenshots/rooms.jpg)
+### Additional Application View
+![Application View](screenshots/Screenshot%202026-12-22%20at%209.23.31%E2%80%AFPM.jpg)
 
 ## Technologies
 
