@@ -1,92 +1,131 @@
-# Hotel Reservation System
+# Hotel Property Management System
 
-## Project Overview
+A full-stack hotel management application built with
+Python, Flask, and MySQL.
 
-A relational database system designed to manage hotel operations, including guest information, room availability, reservations, staff, payments, and additional hotel services.
+Originally developed as a relational database project for
+my Database Management Systems course at Angelo State
+University, this project was expanded into a functional
+staff-facing web application.
 
-This project was developed as part of my Database Management Systems coursework at Angelo State University.
+## Features
 
-## Technologies Used
+- Hotel operations dashboard
+- Room availability and status management
+- Guest registration and directory
+- Reservation creation, modification, and cancellation
+- Interactive reservation calendar
+- Guest check-in and check-out
+- Payment recording and tracking
+- Additional hotel service management
+- Staff directory
+- Revenue and business analytics
 
+## Technologies
+
+- Python
+- Flask
 - MySQL
 - SQL
-- MySQL Workbench
-- Draw.io
-- Entity-Relationship Modeling
+- HTML and CSS
+- Jinja2
+- Git and GitHub
 
-## Project Features
+## Database Architecture
 
-- Guest and staff information management
-- Room classification, pricing, and capacity tracking
-- Room availability and reservation management
-- Payment records and status tracking
-- Hotel service management
-- Reservation and service cost calculations
-- Revenue analysis
-- Staff reservation performance analysis
-- Room availability search for specific date ranges
+The application uses eight relational tables:
 
-## Database Structure
-
-The database consists of eight relational tables:
-
-| Table | Description |
-|---|---|
-| RoomType | Room categories, pricing, and capacity |
-| Room | Room numbers, floors, and status |
+| Table | Purpose |
+| --- | --- |
+| RoomType | Room categories, pricing and capacity |
+| Room | Room inventory and status |
 | Guest | Guest information |
-| Staff | Hotel employee information |
-| Reservation | Booking and reservation details |
-| Payment | Payment information and status |
-| Service | Additional hotel services |
-| ReservationService | Association between reservations and services |
+| Staff | Employee records |
+| Reservation | Hotel bookings |
+| Payment | Payment records |
+| Service | Hotel service catalog |
+| ReservationService | Reservation-service relationships |
 
-## Entity-Relationship Diagram
+[View Entity-Relationship Diagram](er-diagram.pdf)
 
-[View ER Diagram](er-diagram.pdf)
+## Technical Implementation
 
-The database uses primary keys, foreign keys, and a composite primary key to establish relationships and maintain referential integrity.
+- Relational database modeling
+- Primary and foreign key constraints
+- SQL joins and aggregate functions
+- Parameterized SQL queries
+- Date-range availability validation
+- Transaction-based reservation operations
+- Database-backed CRUD operations
+- Environment-based credential management
+- CSRF protection for forms
 
-## SQL Concepts Demonstrated
+## Installation
 
-- Database and table creation
-- Primary, foreign, and composite keys
-- Constraints
-- Data insertion
-- INNER JOIN and LEFT JOIN
-- Subqueries
-- Aggregate functions
-- GROUP BY and HAVING
-- Date calculations using DATEDIFF
-- NULL handling using COALESCE
-- Date-range availability queries using NOT EXISTS
+Clone the repository:
 
-## How to Run
+```bash
+git clone https://github.com/anaomysomoll/hotel-reservation-system.git
+cd hotel-reservation-system
+```
 
-1. Clone or download this repository.
-2. Open MySQL Workbench.
-3. Connect to a development MySQL server.
-4. Open `hotel-reservation-system.sql`.
-5. Execute the script on a fresh database.
-6. Run the included queries to explore the results.
+Create a virtual environment:
 
-The script is intended for initial setup, not repeated execution against an existing database.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-## Future Improvements
+On a fresh MySQL database, execute
+`hotel-reservation-system.sql` to initialize the schema
+and sample records.
 
-- Develop a full-stack hotel reservation website.
-- Implement a customer booking interface.
-- Create an administrative dashboard.
-- Add authentication and role-based access.
-- Implement transaction-safe booking validation.
-- Develop revenue and occupancy analytics.
+Create a dedicated `hotel_app` database user in MySQL,
+then execute `permissions.sql` as an administrator.
+
+Copy the environment variable template:
+
+```bash
+cp .env.example .env
+```
+
+Update `.env` with your local database credentials.
+
+Test the database connection:
+
+```bash
+python database.py
+```
+
+Run the automated smoke tests:
+
+```bash
+python -m unittest -v test_app.py
+```
+
+Start the application:
+
+```bash
+python -m flask --app app run --port 8000
+```
+
+Open http://127.0.0.1:8000
+
+## Project Status
+
+Functional local portfolio prototype using fictional
+hotel and guest data.
+
+The application records payments but does not process
+real financial transactions. Authentication and
+production deployment are planned future improvements.
 
 ## Author
 
-**Anaomy Somoll**
+Anaomy Somoll
 
-B.S. in Computer Science  
-Minor in Management Information Systems  
+B.S. in Computer Science | Minor in Management
+Information Systems
+
 Angelo State University
-
-[GitHub Profile](https://github.com/anaomysomoll)
